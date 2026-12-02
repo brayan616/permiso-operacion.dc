@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permiso de Operación Digital — Distrito Central</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <!-- Encabezado suave y legible -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <div class="brand-group" onclick="activarVista('vista-inicio')" role="button" tabindex="0">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="m9 14 2 2 4-4"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <strong>Permiso Digital DC</strong>
+          <span>PERMISO DE OPERACIÓN</span>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-link active" data-view="vista-inicio">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Inicio</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view="vista-tramite">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+          <span>Nueva solicitud</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view="vista-seguimiento">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="4" rx="1"/>
+            <rect x="3" y="10" width="18" height="4" rx="1"/>
+            <rect x="3" y="16" width="18" height="4" rx="1"/>
+          </svg>
+          <span>Mis trámites</span>
+        </button>
+
+        <button type="button" class="nav-link" data-view="vista-verificador">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Verificar permiso</span>
+        </button>
+
+        <button type="button" class="nav-link" onclick="irAAyuda()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>Ayuda</span>
+        </button>
+      </nav>
+
+      <div class="utility-bar" aria-label="Tema y avisos">
+        <div class="theme-switch-wrap" title="Cambiar entre tema claro y oscuro">
+          <svg class="sun-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <label class="switch-control">
+            <input type="checkbox" id="switch-theme" onchange="alternarTema(this.checked)" />
+            <span class="switch-slider"></span>
+          </label>
+          <svg class="moon-ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </div>
+
+        <button type="button" class="util-badge-btn" onclick="activarVista('vista-seguimiento')" title="Ver avisos del trámite">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span>Avisos</span>
+          <span class="count-dot" id="contador-avisos">3</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Aviso en pantalla -->
+  <div class="container no-print">
+    <div id="toast-banner" class="toast-banner" style="display: none;">
+      <span id="toast-mensaje"></span>
+      <button type="button" class="toast-close" onclick="ocultarToast()" aria-label="Cerrar aviso">✕</button>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <!-- ==================== 1. INICIO ==================== -->
+    <section id="vista-inicio" class="view active">
+      <div class="hero-banner no-print">
+        <div class="hero-left">
+          <span class="hero-kicker">TRÁMITE EN LÍNEA • DISTRITO CENTRAL</span>
+          <h2>Permiso de operación de su negocio, sin filas ni copias repetidas</h2>
+          <p>
+            Solicítelo desde su teléfono o computadora, adjunte cada respaldo una sola vez
+            y revise en qué etapa va su trámite en cada momento.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-amber" onclick="iniciarNuevaSolicitud()">Iniciar solicitud</button>
+            <button type="button" class="btn btn-ghost-light" onclick="activarVista('vista-seguimiento')">Consultar mi trámite</button>
+            <button type="button" class="btn btn-ghost-light" onclick="activarVista('vista-verificador')">Verificar un permiso</button>
+          </div>
+          <small class="hero-note">Tenga a mano su identidad y los datos de su negocio. Completar el formulario toma unos minutos.</small>
+        </div>
+
+        <div class="hero-stats-card">
+          <div class="stats-row">
+            <div>
+              <strong>13</strong>
+              <span>pasos en el proceso tradicional</span>
+            </div>
+            <div>
+              <strong>5</strong>
+              <span>pasos guiados en línea</span>
+            </div>
+          </div>
+          <p>
+            Se conservan las validaciones técnicas, el pago correspondiente y las inspecciones
+            que exige la normativa municipal según el grupo del negocio.
+          </p>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h3>Consultar un expediente</h3>
+        <p class="subtext">Busque por número de expediente o seleccione uno disponible para ver su estado.</p>
+        <div class="inline-search">
+          <input type="text" id="input-consulta-exp" placeholder="Ejemplo: EXP-2026-1001" />
+          <button type="button" class="btn btn-primary" onclick="consultarExpedientePorCodigo()">Consultar estado</button>
+        </div>
+        <div id="chips-expedientes-inicio" class="chips-row mt-2"></div>
+      </div>
+
+      <div class="grid-2 no-print" id="seccion-ayuda-grupos">
+        <div class="card">
+          <h3>Qué necesita tener a mano</h3>
+          <p class="subtext">
+            Documento de identidad, RTN (si aplica), escritura o registro mercantil, croquis del local
+            y certificado MYPE si corresponde. La solvencia municipal y el estado de cuenta del inmueble
+            se consultan internamente.
+          </p>
+          <div class="help-callout">
+            <span class="badge-help">Orientación</span>
+            <span>Si necesita apoyo presencial, puede acudir a la Gerencia de Atención al Ciudadano.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Clasificación por grupo de riesgo</h3>
+          <p class="subtext">Seleccione un grupo para cargar un ejemplo rápido en la solicitud.</p>
+
+          <div class="risk-buttons-stack mt-2">
+            <button type="button" class="risk-option-btn risk-g1" onclick="cargarDesdeGrupo('grupo1')">
+              <span class="risk-title-row">
+                <strong>Grupo I</strong>
+                <span class="risk-arrow">Probar ejemplo</span>
+              </span>
+              <span class="risk-desc">Impacto nulo — emisión inmediata sin inspección previa, inspección posterior muestral.</span>
+            </button>
+
+            <button type="button" class="risk-option-btn risk-g2" onclick="cargarDesdeGrupo('grupo2')">
+              <span class="risk-title-row">
+                <strong>Grupo II</strong>
+                <span class="risk-arrow">Probar ejemplo</span>
+              </span>
+              <span class="risk-desc">Control sanitario y bajo impacto — emisión inmediata sin inspección previa, inspección posterior.</span>
+            </button>
+
+            <button type="button" class="risk-option-btn risk-g3" onclick="cargarDesdeGrupo('grupo3')">
+              <span class="risk-title-row">
+                <strong>Grupo III</strong>
+                <span class="risk-arrow">Probar ejemplo</span>
+              </span>
+              <span class="risk-desc">Control ambiental y seguridad — requiere inspección previa favorable antes de emitir.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SOLICITUD GUIADA ==================== -->
+    <section id="vista-tramite" class="view">
+      <div class="steps-bar no-print" id="steps-bar">
+        <button type="button" class="step-item active" data-step="1" onclick="irAPaso(1)">
+          <span class="step-num">1</span>
+          <span>Solicitante</span>
+        </button>
+        <button type="button" class="step-item" data-step="2" onclick="irAPaso(2)">
+          <span class="step-num">2</span>
+          <span>Negocio y uso</span>
+        </button>
+        <button type="button" class="step-item" data-step="3" onclick="irAPaso(3)">
+          <span class="step-num">3</span>
+          <span>Documentos</span>
+        </button>
+        <button type="button" class="step-item" data-step="4" onclick="irAPaso(4)">
+          <span class="step-num">4</span>
+          <span>Revisión</span>
+        </button>
+        <button type="button" class="step-item" data-step="5" onclick="irAPaso(5)">
+          <span class="step-num">5</span>
+          <span>Pago</span>
+        </button>
+      </div>
+
+      <!-- Barra de ejemplos: vacíos por defecto, solo rellenan al hacer clic -->
+      <div class="example-toolbar no-print">
+        <span>Los campos inician vacíos. Use un ejemplo solo si desea cargar datos de prueba:</span>
+        <div class="chips-row">
+          <button type="button" class="btn btn-chip" onclick="llenarEjemplo('grupo1')">Ejemplo Grupo I</button>
+          <button type="button" class="btn btn-chip" onclick="llenarEjemplo('grupo2')">Ejemplo Grupo II</button>
+          <button type="button" class="btn btn-chip" onclick="llenarEjemplo('grupo3')">Ejemplo Grupo III</button>
+          <button type="button" class="btn btn-chip btn-chip-clear" onclick="limpiarFormulario()">Limpiar campos</button>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <!-- PASO 1 -->
+        <div class="wizard-pane active" id="pane-1">
+          <h3>1. Datos del solicitante</h3>
+          <p class="subtext">Ingrese los datos de quien solicita o representa el trámite.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="tipo-solicitante">Tipo de solicitante</label>
+              <select id="tipo-solicitante" onchange="sincronizarCamposDocumentos()">
+                <option value="Persona natural">Persona natural</option>
+                <option value="Sociedad mercantil">Sociedad mercantil</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="nombre-solicitante">Nombre completo o razón social *</label>
+              <input type="text" id="nombre-solicitante" placeholder="Escriba el nombre completo o razón social" />
+            </div>
+
+            <div class="form-group">
+              <label for="identidad">Número de identidad o pasaporte *</label>
+              <input type="text" id="identidad" placeholder="0801-1995-00000" />
+            </div>
+
+            <div class="form-group">
+              <label for="rtn">RTN</label>
+              <input type="text" id="rtn" placeholder="08011995000001" />
+            </div>
+
+            <div class="form-group">
+              <label for="correo">Correo electrónico *</label>
+              <input type="email" id="correo" placeholder="correo@ejemplo.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono celular (para avisos)</label>
+              <input type="tel" id="telefono" placeholder="9999-0000" />
+            </div>
+          </div>
+
+          <div class="check-stack mt-2">
+            <label class="check-line">
+              <input type="checkbox" id="chk-gestor" onchange="sincronizarCamposDocumentos()" />
+              <span>Lo tramitará un gestor o apoderado</span>
+            </label>
+          </div>
+
+          <div class="pane-footer">
+            <button type="button" class="btn btn-outline" onclick="activarVista('vista-inicio')">Volver al inicio</button>
+            <button type="button" class="btn btn-primary" onclick="irAPaso(2)">Continuar</button>
+          </div>
+        </div>
+
+        <!-- PASO 2 -->
+        <div class="wizard-pane" id="pane-2">
+          <h3>2. Datos del negocio, ubicación y uso de suelo</h3>
+          <p class="subtext">La compatibilidad de uso de suelo se gestiona integrada en esta solicitud.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nombre-negocio">Nombre comercial del negocio *</label>
+              <input type="text" id="nombre-negocio" placeholder="Nombre del establecimiento" oninput="actualizarCalculo()" />
+            </div>
+
+            <div class="form-group">
+              <label for="actividad">Actividad principal *</label>
+              <select id="actividad" onchange="actualizarCalculo()">
+                <option value="">Seleccione...</option>
+                <option value="grupo1">Librería, oficina o tienda de ropa (Grupo I)</option>
+                <option value="grupo2">Cafetería, pulpería o salón de belleza (Grupo II)</option>
+                <option value="grupo3">Restaurante con música, bar o taller (Grupo III)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="direccion">Dirección del local *</label>
+              <input type="text" id="direccion" placeholder="Colonia, calle, número de local o referencia" />
+            </div>
+
+            <div class="form-group">
+              <label for="ventas">Ingresos anuales estimados (L) *</label>
+              <input type="number" id="ventas" placeholder="Ejemplo: 450000" min="1" oninput="actualizarCalculo()" />
+            </div>
+
+            <div class="form-group">
+              <label for="rotulos">Cantidad de rótulos exteriores</label>
+              <input type="number" id="rotulos" placeholder="0" min="0" oninput="actualizarCalculo()" />
+            </div>
+          </div>
+
+          <div id="preview-clasificacion" class="info-strip mt-2" style="display: none;"></div>
+
+          <div class="check-stack mt-2">
+            <label class="check-line">
+              <input type="checkbox" id="chk-compatibilidad" />
+              <span>Solicitar compatibilidad de uso de suelo en esta misma solicitud</span>
+            </label>
+            <label class="check-line">
+              <input type="checkbox" id="chk-alquilado" />
+              <span>El local es alquilado</span>
+            </label>
+            <label class="check-line">
+              <input type="checkbox" id="chk-mype" onchange="sincronizarCamposDocumentos()" />
+              <span>Solicito beneficios de la Ley MYPE (SENPRENDE / SEFIN)</span>
+            </label>
+          </div>
+
+          <div class="pane-footer">
+            <button type="button" class="btn btn-outline" onclick="irAPaso(1)">Atrás</button>
+            <button type="button" class="btn btn-primary" onclick="irAPaso(3)">Continuar</button>
+          </div>
+        </div>
+
+        <!-- PASO 3 -->
+        <div class="wizard-pane" id="pane-3">
+          <div class="flex-between wrap-gap">
+            <div>
+              <h3>3. Documentos de la solicitud</h3>
+              <p class="subtext">Suba cada documento una sola vez. Lo consultable lo valida el sistema internamente.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="cargarArchivosEjemplo()">Cargar archivos de ejemplo</button>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-title-wrap">
+              <span class="doc-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Documento de identidad y croquis del local</strong>
+                <small>PDF, JPG o PNG • Respaldo de identidad y ubicación para declaración ICS</small>
+              </div>
+            </div>
+            <div class="doc-actions">
+              <input type="file" id="file-identidad" onchange="marcarDocumento(this, 'badge-identidad')" />
+              <span id="badge-identidad" class="doc-badge waiting">Pendiente</span>
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-title-wrap">
+              <span class="doc-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Escritura pública / registro mercantil / Cámara de Comercio</strong>
+                <small>Constancia o inscripción correspondiente al solicitante o sociedad</small>
+              </div>
+            </div>
+            <div class="doc-actions">
+              <input type="file" id="file-escritura" onchange="marcarDocumento(this, 'badge-escritura')" />
+              <span id="badge-escritura" class="doc-badge waiting">Pendiente</span>
+            </div>
+          </div>
+
+          <div class="doc-card" id="doc-row-poder" style="display: none;">
+            <div class="doc-title-wrap">
+              <span class="doc-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Carta poder autenticada</strong>
+                <small>Requerida cuando actúa un gestor o apoderado</small>
+              </div>
+            </div>
+            <div class="doc-actions">
+              <input type="file" id="file-poder" onchange="marcarDocumento(this, 'badge-poder')" />
+              <span id="badge-poder" class="doc-badge waiting">Pendiente</span>
+            </div>
+          </div>
+
+          <div class="doc-card" id="doc-row-mype" style="display: none;">
+            <div class="doc-title-wrap">
+              <span class="doc-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Certificado SENPRENDE / constancia SEFIN</strong>
+                <small>Respaldo para beneficios de la Ley MYPE</small>
+              </div>
+            </div>
+            <div class="doc-actions">
+              <input type="file" id="file-mype" onchange="marcarDocumento(this, 'badge-mype')" />
+              <span id="badge-mype" class="doc-badge waiting">Pendiente</span>
+            </div>
+          </div>
+
+          <div class="internal-box mt-2">
+            <h4>Consultado internamente por el sistema</h4>
+            <div class="internal-item">
+              <span class="pill pill-green">✓ Verificado</span>
+              <span>Solvencia municipal vigente</span>
+            </div>
+            <div class="internal-item">
+              <span class="pill pill-green">✓ Verificado</span>
+              <span>Estado de cuenta y registro catastral del inmueble</span>
+            </div>
+          </div>
+
+          <div class="pane-footer">
+            <button type="button" class="btn btn-outline" onclick="irAPaso(2)">Atrás</button>
+            <button type="button" class="btn btn-primary" onclick="irAPaso(4)">Revisar solicitud</button>
+          </div>
+        </div>
+
+        <!-- PASO 4 -->
+        <div class="wizard-pane" id="pane-4">
+          <h3>4. Revise su solicitud</h3>
+          <p class="subtext">Verifique los datos antes de pasar al desglose de tasas y pago.</p>
+
+          <div class="grid-2 mt-2">
+            <div class="review-box">
+              <div class="flex-between">
+                <strong>Solicitante</strong>
+                <button type="button" class="link-btn" onclick="irAPaso(1)">Editar</button>
+              </div>
+              <p id="rev-solicitante" class="mt-1">—</p>
+              <small id="rev-contacto" class="muted-text">—</small>
+            </div>
+
+            <div class="review-box">
+              <div class="flex-between">
+                <strong>Negocio y clasificación</strong>
+                <button type="button" class="link-btn" onclick="irAPaso(2)">Editar</button>
+              </div>
+              <p id="rev-negocio" class="mt-1">—</p>
+              <small id="rev-grupo" class="muted-text">—</small>
+            </div>
+
+            <div class="review-box">
+              <div class="flex-between">
+                <strong>Ubicación</strong>
+                <button type="button" class="link-btn" onclick="irAPaso(2)">Editar</button>
+              </div>
+              <p id="rev-direccion" class="mt-1">—</p>
+              <small id="rev-condiciones" class="muted-text">—</small>
+            </div>
+
+            <div class="review-box">
+              <div class="flex-between">
+                <strong>Declaración y documentos</strong>
+                <button type="button" class="link-btn" onclick="irAPaso(3)">Editar</button>
+              </div>
+              <p id="rev-declaracion" class="mt-1">—</p>
+              <small id="rev-docs" class="muted-text">—</small>
+            </div>
+          </div>
+
+          <div class="pane-footer">
+            <button type="button" class="btn btn-outline" onclick="irAPaso(3)">Atrás</button>
+            <button type="button" class="btn btn-primary" onclick="irAPaso(5)">Continuar al pago</button>
+          </div>
+        </div>
+
+        <!-- PASO 5 -->
+        <div class="wizard-pane" id="pane-5">
+          <h3>5. Cálculo y pago en línea</h3>
+          <p class="subtext">Revise el desglose y complete los datos del método de pago seleccionado.</p>
+
+          <table class="summary-table">
+            <tr>
+              <td>Compatibilidad de uso de suelo</td>
+              <td class="right">L 200.00</td>
+            </tr>
+            <tr>
+              <td>Impuesto de apertura / ICS estimado</td>
+              <td class="right" id="pago-ics">L 0.00</td>
+            </tr>
+            <tr>
+              <td>Rótulos exteriores (<span id="pago-cant-rotulos">0</span>)</td>
+              <td class="right" id="pago-rotulos">L 0.00</td>
+            </tr>
+            <tr class="row-total">
+              <td><strong>Total a pagar</strong></td>
+              <td class="right"><strong id="pago-total">L 200.00</strong></td>
+            </tr>
+          </table>
+
+          <div class="form-grid mt-2">
+            <div class="form-group">
+              <label for="forma-pago">Forma de pago</label>
+              <select id="forma-pago" onchange="actualizarCamposPago()">
+                <option value="tarjeta">Tarjeta de crédito o débito</option>
+                <option value="transferencia">Transferencia o banca en línea</option>
+                <option value="boleta">Boleta o punto de pago habilitado</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ref-pago">Referencia o titular del comprobante</label>
+              <input type="text" id="ref-pago" placeholder="Ejemplo: nombre del titular o nota" />
+            </div>
+          </div>
+
+          <!-- Campos dinámicos para Tarjeta -->
+          <div id="pago-panel-tarjeta" class="payment-detail-box mt-2">
+            <h4>Datos de tarjeta</h4>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="card-numero">Número de tarjeta *</label>
+                <input type="text" id="card-numero" maxlength="19" placeholder="0000 0000 0000 0000" oninput="formatearNumeroTarjeta(this)" />
+              </div>
+              <div class="form-group">
+                <label for="card-vence">Vencimiento (MM/AA) *</label>
+                <input type="text" id="card-vence" maxlength="5" placeholder="12/28" oninput="formatearVencimiento(this)" />
+              </div>
+              <div class="form-group">
+                <label for="card-cvv">Código CVV *</label>
+                <input type="text" id="card-cvv" maxlength="4" placeholder="123" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Campos dinámicos para Transferencia -->
+          <div id="pago-panel-transferencia" class="payment-detail-box mt-2" style="display: none;">
+            <h4>Datos de transferencia o banca en línea</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="transf-banco">Banco emisor *</label>
+                <select id="transf-banco">
+                  <option value="">Seleccione un banco...</option>
+                  <option value="Banco Atlántida">Banco Atlántida</option>
+                  <option value="BAC Honduras">BAC Honduras</option>
+                  <option value="Ficohsa">Ficohsa</option>
+                  <option value="Banco de Occidente">Banco de Occidente</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="transf-codigo">Número de transferencia *</label>
+                <input type="text" id="transf-codigo" placeholder="Ejemplo: TRF-984512" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Campos dinámicos para Boleta -->
+          <div id="pago-panel-boleta" class="payment-detail-box mt-2" style="display: none;">
+            <h4>Boleta o punto de pago habilitado</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="boleta-punto">Punto o ventanilla habilitada *</label>
+                <select id="boleta-punto">
+                  <option value="">Seleccione punto de pago...</option>
+                  <option value="Ventanilla AMDC">Ventanilla AMDC</option>
+                  <option value="Agencia bancaria autorizada">Agencia bancaria autorizada</option>
+                  <option value="Billetera o punto de servicio">Billetera o punto de servicio</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="boleta-folio">Número de boleta o recibo *</label>
+                <input type="text" id="boleta-folio" placeholder="Ejemplo: BOL-2026-4410" />
+              </div>
+            </div>
+          </div>
+
+          <div class="pane-footer">
+            <button type="button" class="btn btn-outline" onclick="irAPaso(4)">Atrás</button>
+            <button type="button" class="btn btn-success" onclick="enviarSolicitud()">Pagar y enviar solicitud ✓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MIS TRÁMITES / SEGUIMIENTO ==================== -->
+    <section id="vista-seguimiento" class="view">
+      <div class="card seguimiento-panel no-print">
+        <div class="flex-between wrap-gap">
+          <div>
+            <span class="tag-pill">Expediente único</span>
+            <h3 id="seg-titulo" class="mt-1">EXP-2026-1001</h3>
+            <p id="seg-subtitulo" class="subtext">Seleccione un expediente para ver su estado y avisos.</p>
+          </div>
+          <select id="select-seg-expediente" onchange="seleccionarExpediente(this.value)"></select>
+        </div>
+
+        <ul class="status-timeline mt-2" id="seg-timeline"></ul>
+
+        <!-- Regla del diagrama según Grupo I/II vs Grupo III -->
+        <div id="seg-regla-grupo" class="info-strip mt-2"></div>
+
+        <div class="demo-box mt-2" id="panel-inspeccion-g3">
+          <div>
+            <strong>Validación e inspección técnica (Grupo III)</strong>
+            <p class="subtext">Decisión del diagrama: ¿Inspección favorable?</p>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-success btn-sm" onclick="emitirPermisoDemo()">Sí — Inspección favorable y emitir</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="registrarObservacionDemo()">No — Registrar observaciones</button>
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <h4>Avisos y notificaciones</h4>
+          <ul class="notices-list" id="seg-avisos"></ul>
+        </div>
+      </div>
+
+      <!-- Recibo / Constancia de expediente con QR -->
+      <div id="recibo-expediente" class="receipt-card mt-2">
+        <div class="receipt-main">
+          <span class="receipt-tag">CONSTANCIA DE EXPEDIENTE</span>
+          <h3 id="rec-exp-codigo">EXP-2026-1001</h3>
+          <div class="receipt-grid">
+            <div><small>Negocio</small><strong id="rec-negocio">—</strong></div>
+            <div><small>Clasificación</small><strong id="rec-grupo">—</strong></div>
+            <div><small>Monto y pago</small><strong id="rec-total">—</strong></div>
+            <div><small>Estado actual</small><strong id="rec-estado">—</strong></div>
+          </div>
+        </div>
+
+        <div class="qr-panel">
+          <svg id="qr-svg-recibo" viewBox="0 0 21 21" width="104" height="104" class="qr-matrix" aria-label="Código QR de expediente"></svg>
+          <small id="qr-texto-recibo">AMDC-1001-OK</small>
+        </div>
+      </div>
+
+      <!-- Permiso entregable: único bloque que queda al imprimir -->
+      <div id="permiso-entregable" class="permit-box mt-2" style="display: none;">
+        <div class="permit-top">
+          <div>
+            <small>ALCALDÍA MUNICIPAL DEL DISTRITO CENTRAL</small>
+            <h3>PERMISO DE OPERACIÓN</h3>
+          </div>
+          <div class="qr-panel qr-compact">
+            <svg id="qr-svg-permiso" viewBox="0 0 21 21" width="76" height="76" class="qr-matrix" aria-label="Código QR de verificación"></svg>
+            <small id="perm-codigo-verif">AMDC-1001-OK</small>
+          </div>
+        </div>
+
+        <div class="permit-meta">
+          <p><strong>Expediente:</strong> <span id="perm-exp">—</span></p>
+          <p><strong>Establecimiento:</strong> <span id="perm-negocio">—</span></p>
+          <p><strong>Titular:</strong> <span id="perm-titular">—</span></p>
+          <p><strong>Clasificación:</strong> <span id="perm-grupo">—</span></p>
+          <p><strong>Dirección:</strong> <span id="perm-direccion">—</span></p>
+          <p><strong>Control posterior:</strong> <span id="perm-control">—</span></p>
+        </div>
+
+        <div class="actions-row mt-2 no-print">
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Imprimir / Guardar PDF</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="irAVerificadorConCodigo()">Verificar código</button>
+        </div>
+      </div>
+
+      <!-- Botones al terminar el proceso -->
+      <div class="card finish-actions-card mt-2 no-print">
+        <div>
+          <strong>¿Desea realizar otro trámite?</strong>
+          <p class="subtext">Inicie una nueva solicitud con campos limpios o regrese a la portada principal.</p>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" onclick="hacerNuevaSolicitudLimpia()">Hacer nueva solicitud</button>
+          <button type="button" class="btn btn-outline" onclick="activarVista('vista-inicio')">Volver al inicio</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. VERIFICAR PERMISO ==================== -->
+    <section id="vista-verificador" class="view">
+      <div class="card no-print">
+        <h3>Verificar un permiso</h3>
+        <p class="subtext">Escriba el código de verificación o expediente para comprobar su estado.</p>
+
+        <div class="inline-search">
+          <input type="text" id="input-verificar-codigo" placeholder="Ejemplo: AMDC-1001-OK o EXP-2026-1001" />
+          <button type="button" class="btn btn-primary" onclick="verificarCodigo()">Verificar</button>
+        </div>
+
+        <div id="chips-verificador" class="chips-row mt-2"></div>
+        <div id="resultado-verificacion" class="mt-2"></div>
+
+        <div class="pane-footer">
+          <button type="button" class="btn btn-primary" onclick="hacerNuevaSolicitudLimpia()">Hacer nueva solicitud</button>
+          <button type="button" class="btn btn-outline" onclick="activarVista('vista-inicio')">Volver al inicio</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
